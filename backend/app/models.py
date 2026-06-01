@@ -6,7 +6,7 @@ from .database import Base
 class Product(Base):
     __tablename__ = "products"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     name = Column(String(255), nullable=False)
     sku = Column(String(100), unique=True, index=True, nullable=False)
     price = Column(Numeric(10, 2), nullable=False)
@@ -19,7 +19,7 @@ class Product(Base):
 class Customer(Base):
     __tablename__ = "customers"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     name = Column(String(255), nullable=False)
     email = Column(String(255), unique=True, index=True, nullable=False)
 
@@ -30,7 +30,7 @@ class Customer(Base):
 class Order(Base):
     __tablename__ = "orders"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     customer_id = Column(Integer, ForeignKey("customers".lower() + ".id", ondelete="RESTRICT"), nullable=False)
     total_amount = Column(Numeric(10, 2), nullable=False, default=0.00)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -43,7 +43,7 @@ class Order(Base):
 class OrderItem(Base):
     __tablename__ = "order_items"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     order_id = Column(Integer, ForeignKey("orders".lower() + ".id", ondelete="CASCADE"), nullable=False)
     product_id = Column(Integer, ForeignKey("products".lower() + ".id", ondelete="RESTRICT"), nullable=False)
     quantity = Column(Integer, nullable=False)
